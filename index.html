@@ -3,228 +3,398 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Допомога малозабезпеченим сім'ям</title>
+    <title>Дія.Поміч | Цифрова платформа соціальної підтримки</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        :root {
+            --primary: #6366f1; /* Indigo */
+            --primary-dark: #4f46e5;
+            --accent: #d946ef; /* Fuchsia */
+            --bg-dark: #0f172a; /* Slate 900 */
+            --bg-card: rgba(30, 41, 59, 0.7); /* Glass effect */
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background-color: #ffffff;
-            color: #333;
         }
 
-        /* Шапка з рожевим фоном */
-        .header-section {
-            background-color: #fff0f5; /* Світло-рожевий (LavenderBlush) */
-            padding: 40px 10%;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .nav-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 14px;
-            margin-bottom: 40px;
-        }
-
-        .nav-links span {
-            margin-right: 20px;
-            cursor: pointer;
-            font-weight: 500;
-        }
-
-        .breadcrumb {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 32px;
-            margin: 0 0 40px 0;
-            font-weight: 600;
-        }
-
-        /* Картка з інформацією */
-        .info-card {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            background: white;
-            border: 1px solid #c8e6c9; /* Тонка рамка */
-            margin-top: 20px;
-        }
-
-        .info-column {
-            padding: 25px;
-            border-right: 1px solid #eee;
-        }
-
-        .info-column:last-child {
-            border-right: none;
-        }
-
-        .label {
-            font-size: 12px;
-            color: #888;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-
-        .value {
-            font-size: 15px;
-            font-weight: 500;
-            margin-bottom: 20px;
-        }
-
-        .download-link {
-            color: #007bff;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        /* Секції-акордеони */
-        .accordion-container {
-            padding: 20px 10%;
-        }
-
-        .accordion-item {
-            border-bottom: 1px solid #000;
-            padding: 25px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            font-size: 20px;
-            font-weight: 500;
-        }
-
-        .plus-icon {
-            font-size: 24px;
-            font-weight: 300;
-        }
-
-        /* Футер */
-        footer {
-            background-color: #000;
-            color: #fff;
-            padding: 50px 10%;
-            font-size: 13px;
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        .footer-content {
+        /* Фоновий ефект */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, rgba(15, 23, 42, 0) 50%),
+                        radial-gradient(circle at 80% 20%, rgba(217, 70, 239, 0.1) 0%, rgba(15, 23, 42, 0) 40%);
+            z-index: -1;
+            animation: backgroundPulse 15s infinite alternate;
+        }
+
+        @keyframes backgroundPulse {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(5%, 5%); }
+        }
+
+        /* Header */
+        header {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
+            align-items: center;
         }
 
-        .footer-left {
-            max-width: 60%;
-        }
-
-        .footer-right {
-            text-align: right;
-        }
-
-        .footer-logo {
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             display: flex;
             align-items: center;
+            gap: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            padding-bottom: 60px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid Карт */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(217, 70, 239, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .service-card:hover::after {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            background: rgba(99, 102, 241, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .amount-tag {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 8px 15px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        /* Калькулятор */
+        .calculator-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .form-group {
             margin-bottom: 20px;
         }
 
-        .ua-emblem {
-            width: 30px;
-            margin-right: 15px;
+        label {
+            display: block;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
         }
 
-        .footer-links a {
-            color: #fff;
-            display: block;
+        select, input[type="number"] {
+            width: 100%;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .result-display {
+            background: rgba(15, 23, 42, 0.8);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .result-display h4 {
+            color: var(--text-muted);
             margin-bottom: 10px;
-            text-decoration: underline;
+        }
+
+        .final-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--success);
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Анімації */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптивність */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .calculator-grid { grid-template-columns: 1fr; }
+            .final-amount { font-size: 2.2rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header-section" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-        <div class="nav-top" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <div class="nav-links" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Портал Дія</span>
-                <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Реєстр ЦНАП</span>
-                <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Платформа Центрів Дія</span>
+<header>
+    <nav>
+        <div class="logo" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
+            <i class="fas fa-fingerprint"></i>
+            Дія.Поміч
+        </div>
+        <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" style="color: var(--text-muted);">Цифрові послуги</div>
+    </nav>
+</header>
+
+<div class="container" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
+    
+    <div class="hero" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
+        <h1 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Твоя цифрова підтримка</h1>
+        <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Прозорі виплати, миттєвий розрахунок та автоматизована подача заявок для громадян України.</p>
+    </div>
+
+    <div class="services-grid" >
+        <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="service-card" style="animation: fadeInUp 0.5s ease-out 0.1s both;">
+            <div>
+                <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="card-icon"><i class="fas fa-briefcase"></i></div>
+                <h3 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Безробітним</h3>
+                <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Допомога особам, які офіційно втратили роботу та зареєстровані в Центрі зайнятості.</p>
             </div>
-            <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Очі: Люди з порушенням зору A+ A-</div>
+            <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="amount-tag">від 2 500 до 7 100 ₴</div>
         </div>
 
-        <div class="breadcrumb" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Головна | Соціальний захист</div>
-        <h1 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Допомога малозабезпеченим сім'ям</h1>
-
-        <div class="info-card" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <div class="info-column" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                <div class="label" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Ідентифікатор послуги</div>
-                <div class="value" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">00133</div>
-                
-                <div class="label" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Інформаційна карта</div>
-                <div class="value" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;"><a href="#" class="download-link">Завантажити</a></div>
+        <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="service-card" style="animation: fadeInUp 0.5s ease-out 0.2s both;">
+            <div>
+                <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">ВПО</h3>
+                <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Щомісячна допомога на проживання для внутрішньо переміщених осіб.</p>
             </div>
-            <div class="info-column" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                <div class="label" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Повна назва</div>
-                <div class="value" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Надання державної соціальної допомоги малозабезпеченим сім'ям</div>
-                
-                <div class="label" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Інформація про послугу</div>
-                <div class="value" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" style="font-weight: normal; font-size: 14px;">
-                    Державна соціальна допомога призначається і виплачується малозабезпеченим сім'ям, які постійно проживають на території України та з поважних або незалежних від них причин мають середньомісячний сукупний дохід менший від прожиткового... <a href="#" class="download-link">Детальніше</a>
+            <div class="amount-tag">3 000 ₴</div>
+        </div>
+
+        <div class="service-card" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" style="animation: fadeInUp 0.5s ease-out 0.3s both;">
+            <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
+                <div class="card-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;"><i class="fas fa-child"></i></div>
+                <h3 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Багатодітним</h3>
+                <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Допомога сім'ям, які виховують трьох і більше дітей (на кожну дитину).</p>
+            </div>
+            <div onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="amount-tag">2 100 ₴ / дит.</div>
+        </div>
+    </div>
+
+    <div class="calculator-section" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
+        <h2 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" style="text-align: center; margin-bottom: 30px; font-weight: 800;">
+            <i onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" class="fas fa-calculator" style="color: var(--accent); margin-right: 10px;"></i>
+            Смарт-калькулятор виплат
+        </h2>
+        
+        <div class="calculator-grid">
+            <div class="calc-inputs">
+                <div class="form-group">
+                    <label onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Оберіть вашу категорію</label>
+                    <select id="calcCategory" onchange="calculate()">
+                        <option value="none">-- Оберіть --</option>
+                        <option value="unemployed">Безробітний (мін. базова)</option>
+                        <option value="vpo">ВПО (дорослий)</option>
+                        <option value="child_support">Пакунок малюка (компенсація)</option>
+                    </select>
                 </div>
+                
+                <div class="form-group" >
+                    <label  style="cursor: pointer;">Кількість дітей до 18 років</label>
+                    <input type="number" id="calcChildren" min="0" value="0" oninput="calculate()">
+                </div>
+            </div>
+            
+            <div class="result-display">
+                <h4 onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Орієнтовна сума (на місяць)</h4>
+                <div  class="final-amount" id="totalAmount">0 ₴</div>
+                <p  style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px;">
+                    *Розрахунок є попереднім. Точна сума залежить від індивідуальних обставин.
+                </p>
             </div>
         </div>
     </div>
 
-    <div class="accordion-container" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Як отримати і що для цього потрібно</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">+</span>
-        </div>
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Строк та вартість надання послуги</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;" >+</span>
-        </div>
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Куди звернутися, якщо відмовлено у наданні послуги?</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">+</span>
-        </div>
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Часті питання та відповіді</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">+</span>
-        </div>
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Нормативна база</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">+</span>
-        </div>
-        <div class="accordion-item" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <span onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Пов'язані послуги</span>
-            <span class="plus-icon" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">+</span>
-        </div>
-    </div>
+</div>
 
-    <footer>
-        <div class="footer-content" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-            <div class="footer-left" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                <div class="footer-logo">
-                    <strong>Реєстр адміністративних послуг</strong>
-                </div>
-                <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">Проєкт реалізований завдяки підтримці американського народу, наданій через Агентство США з міжнародного розвитку (USAID), за фінансової підтримки уряду Великобританії (UK aid) в рамках проєкту USAID/UK aid «Прозорість та підзвітність у державному управлінні та послугах/TAPAS» та за сприяння проєкту SURGe, що фінансується Урядом Канади.</p>
-                <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">BETA Портал працює в режимі дослідної експлуатації.</p>
-            </div>
-            <div class="footer-right" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                <div class="footer-links" onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">
-                    <a href="https://t.me/Dopomoxa_bot">Урядовий портал</a>
-                    <a href="https://t.me/Dopomoxa_bot">Інформація для розробників</a>
-                    <a href="https://t.me/Dopomoxa_bot">Вхід для адміністратора</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+<footer style="text-align: center; padding: 30px; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05);">
+    <p onclick="location.href='https://t.me/Dopomoxa_bot';" style="cursor: pointer;">&copy; 2026 Міністерство Цифрової Трансформації. Урядовий портал.</p>
+</footer>
+
+<script>
+    // Простий скрипт калькулятора
+    function calculate() {
+        const category = document.getElementById('calcCategory').value;
+        const children = parseInt(document.getElementById('calcChildren').value) || 0;
+        let total = 0;
+
+        // Базові ставки
+        const rates = {
+            'none': 0,
+            'unemployed': 2500,
+            'vpo': 3000,
+            'child_support': 7689 // Одноразова, але для прикладу
+        };
+
+        // Ставка на дитину (додаткова)
+        const childRate = 2100;
+
+        // Розрахунок
+        total = rates[category];
+
+        if (category !== 'child_support' && category !== 'none') {
+            total += (children * childRate);
+        } else if (category === 'child_support') {
+             total = rates['child_support']; // Не додаємо дітей, це одноразова на одну дитину
+             if (children > 1) {
+                 total = total * children;
+             }
+        }
+
+        // Оновлення дисплея
+        document.getElementById('totalAmount').innerText = total.toLocaleString('uk-UA') + ' ₴';
+    }
+</script>
 
 </body>
 </html>
